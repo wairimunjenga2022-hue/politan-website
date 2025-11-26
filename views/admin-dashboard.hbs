@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin-dashboard.css"> <!-- Link to CSS -->
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <button id="add-new-member-btn" onclick="addNewMember()">Add New Member</button>
+    <button onclick="window.location.href='deleted-members.html'">Deleted Members</button>
+    <button onclick="window.location.href='/dataentry'">Members List</button>
+    <div id="membership-table">
+        <h2>Members</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Area</th>
+                    <th>Contribution</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script src="membership.js"></script>
+</body>
+</html>
+

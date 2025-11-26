@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deleted Members</title>
+  <link rel="stylesheet" href="deleted-members.css">
+  <script>
+    const deletedMembers = JSON.parse(localStorage.getItem('deletedMembers')) || [];
+
+    function displayDeletedMembers() {
+      const deletedList = document.getElementById('deleted-list');
+      deletedList.innerHTML = deletedMembers.map((member, index) => `
+        <div>
+          <p>${member.name} - ${member.email} - ${member.area} - Ksh ${member.contribution}</p>
+          <button onclick="restoreMember(${index})">Restore</button>
+          <button onclick="deletePermanently(${index})">Delete Permanently</button>
+        </div>
+      `).join('');
+    }
+
+    function restoreMember(index) {
+      if (confirm('Are you sure you want to restore this member?')) {
+        const member = deletedMembers.splice(index, 1)[0];
+        const members = JSON.parse(localStorage.getItem('members')) || [];
+        members.push(member);
+        localStorage.setItem('members', JSON.stringify(members));
+        localStorage.setItem('deletedMembers', JSON.stringify(deletedMembers));
+        displayDeletedMembers();
+      }
+    }
+
+    function deletePermanently(index) {
+      if (confirm('Are you sure you want to delete this member permanently?')) {
+        deletedMembers.splice(index, 1);
+        localStorage.setItem('deletedMembers', JSON.stringify(deletedMembers));
+        displayDeletedMembers();
+      }
+    }
+
+    window.onload = displayDeletedMembers;
+  </script>
+</head>
+<body>
+  <h2>Deleted Members</h2>
+  <div id="deleted-list"></div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member List</title>
+    <link rel="stylesheet" href="/mem-style.css">
+</head>
+<body>
+    <header>
+        <h1>Member List</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/dataentry">Members</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div id="member-management">
+            <table id="membership-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Area</th>
+                        <th>Contribution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                     {{#each members}}
+            <tr>
+                <td>{{this.name}}</td>
+                <td>{{this.email}}</td>
+                <td>{{this.area}}</td>
+                <td>{{this.contribution}}</td>
+            </tr>
+        {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <footer>
+        <p>Follow us on social media</p>
+    </footer>
+</body>
+</html>

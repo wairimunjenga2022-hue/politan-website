@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="view-history.css"> <!-- Link to CSS -->
+    <title>View History</title>
+</head>
+<body>
+    <h1>Member History</h1>
+    <table id="history-table">
+        <thead>
+            <tr>
+                <th>Action</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const memberIndex = urlParams.get('memberIndex');
+        const history = JSON.parse(localStorage.getItem('history')) || [];
+
+        // Display history related to the selected member
+        history.forEach(entry => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${entry.action}</td>
+                <td>${entry.timestamp}</td>
+            `;
+            document.querySelector('#history-table tbody').appendChild(row);
+        });
+    </script>
+</body>
+</html>
+

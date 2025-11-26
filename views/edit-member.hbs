@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Member</title>
+  <script>
+    let members = JSON.parse(localStorage.getItem('members')) || [];
+    const editIndex = localStorage.getItem('editIndex');
+
+    function loadMemberDetails() {
+      const member = members[editIndex];
+      document.getElementById('name').value = member.name;
+      document.getElementById('email').value = member.email;
+      document.getElementById('area').value = member.area;
+      document.getElementById('contribution').value = member.contribution;
+    }
+
+    function updateMember() {
+      const oldMember = { ...members[editIndex] }; // Clone the current state
+
+      const updatedMember = {
+        ...oldMember,
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        area: document.getElementById('area').value,
+        contribution: document.getElementById('contribution').value,
+      };
+
+      // Initialize history if it doesn't exist and push old data
+      if (!oldMember.history) oldMember.history = [];
+      updatedMember.history = [...(oldMember.history || []), oldMember];
+
+      members[editIndex] = updatedMember; // Save updated member
+      localStorage.setItem('members', JSON.stringify(members));
+
+      alert('Member details updated successfully!');
+      window.location.href = '/dataentry';
+    }
+
+    window.onload = loadMemberDetails;
+  </script>
+</head>
+<body>
+  <h2>Edit Member</h2>
+  <form onsubmit="event.preventDefault(); updateMember();">
+    <input type="text" id="name" required><br>
+    <input type="email" id="email" required><br>
+    <input type="text" id="area" required><br>
+    <input type="number" id="contribution" required><br>
+    <button type="submit">Save Changes</button>
+  </form>
+</body>
+</html>
+
+
